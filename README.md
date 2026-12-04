@@ -81,8 +81,8 @@ Programuoti nereikia. Užtruksite apie 20 minučių.
 ### 1 žingsnis. Susikurkite LG paskyrą (kompiuteryje)
 
 1. Atidarykite [webostv.developer.lge.com](https://webostv.developer.lge.com) ir viršuje dešinėje spauskite **Sign In**.
-2. Prisijungimo puslapio viršuje dešinėje pasirinkite savo šalį (pvz., **Europe → Lithuania**).
-3. Spauskite **Užsiregistruoti**, sutikite su sąlygomis, įrašykite savo el. paštą ir sugalvokite slaptažodį.
+2. Prisijungimo puslapio viršuje dešinėje spauskite šalies mygtuką (iš pradžių jame parašyta **U.S.A, English**) ir pasirinkite savo šalį, pvz., **EUROPE → Lithuania, Lietuvių**.
+3. Spauskite **Užsiregistruoti** (angliškame puslapyje – **Sign Up**), sutikite su sąlygomis, įrašykite savo el. paštą ir sugalvokite slaptažodį.
 4. Patvirtinkite paskyrą pagal LG atsiųstą el. laišką.
 
 > [!IMPORTANT]
@@ -107,8 +107,8 @@ Programuoti nereikia. Užtruksite apie 20 minučių.
 4. Paleiskite „webOS Dev Manager“. Atsidarys televizoriaus pridėjimo langas:
    - **Connection Mode** – palikite **Use Developer Mode** ir spauskite **Next**.
    - **Setup Developer Mode** – tai jau padarėte, spauskite **Skip**.
-   - **Setup Device** – laukelyje **Address** įrašykite televizoriaus rodomą **IP Address**, laukelyje **Authentication Info** – **Passphrase**. Kitų laukelių nekeiskite. Spauskite **Finish**.
-5. Kairėje pasirinkite **Apps**, viršuje dešinėje spauskite **Install** ir nurodykite atsisiųstą `.ipk` failą. Palaukite, kol diegimas baigsis.
+   - **Setup Device** – laukelyje **Address** įrašykite televizoriaus rodomą **IP Address**. Eilutėje **Authentication** palikite **Dev Mode**, o šalia esančiame tuščiame laukelyje (pilkas užrašas **Dev Mode passphrase**) įrašykite **Passphrase**. Kitų laukelių nekeiskite. Spauskite **Finish**.
+5. Atsidarys televizoriaus programų sąrašas. Viršuje dešinėje spauskite **Install** ir nurodykite atsisiųstą `.ipk` failą. Kai eigos langelis užsidarys, o sąraše **Installed** atsiras **YT be reklamų**, diegimas baigtas.
 
 > [!TIP]
 > **Passphrase** skiria didžiąsias ir mažąsias raides – rašykite tiksliai taip, kaip rodo televizorius.
@@ -116,7 +116,7 @@ Programuoti nereikia. Užtruksite apie 20 minučių.
 ### 4 žingsnis. Paleiskite ir prisijunkite (televizoriuje)
 
 1. Programų sąraše atsiras **YT be reklamų** – paleiskite ją.
-2. Pasirinkite **Sign in** ir prisijunkite savo „Google“ paskyra: telefonu nuskenuokite ekrane rodomą QR kodą ir patvirtinkite.
+2. Pasirinkite **Sign in** (lietuviškame televizoriuje – „Prisijungti“) ir prisijunkite savo „Google“ paskyra: telefonu nuskenuokite ekrane rodomą QR kodą ir patvirtinkite.
 
 > [!IMPORTANT]
 > Prisijungti būtina. Neprisijungus vaizdo įrašai nepasileidžia ir rodoma klaida „This video format is not supported“.
@@ -128,23 +128,27 @@ Viskas. Oficiali „YouTube“ programa lieka tokia pati kaip buvusi.
 LG kūrėjo režimas galioja ribotą laiką – apie 1000 valandų (maždaug šešias savaites). Laikui pasibaigus televizorius pašalina taip įdiegtas programas. Todėl kartą per mėnesį sesiją reikia pratęsti. Tai nemokama ir trunka kelias sekundes:
 
 - **Televizoriuje:** atidarykite **Developer Mode** ir spauskite **Extend Session Time** (senesniuose televizoriuose – **EXTEND**).
-- **Arba kompiuteryje:** „webOS Dev Manager“ → **Info** → **Renew session**.
+- **Arba kompiuteryje:** „webOS Dev Manager“ kairėje spauskite piktogramą **i** („Info“), tada **Renew session**.
 
 Patarimas: telefone susikurkite kas mėnesį pasikartojantį priminimą.
 Turintys „Mac“ gali įjungti automatinį kasdienį pratęsimą – žr. [kūrėjų vadovą](lt/README.md#automatinis-sesijos-pratęsimas).
 
-Jei sesija vis dėlto baigėsi ir programa dingo, pakartokite 2 žingsnio 3–4 punktus ir visą 3 bei 4 žingsnius.
+Jei sesija vis dėlto baigėsi ir programa dingo:
+
+1. Televizoriuje pakartokite 2 žingsnio 2–5 punktus.
+2. „webOS Dev Manager“ apačioje kairėje spauskite krumpliaratį → **Devices** → **Add new device...** ir pridėkite televizorių iš naujo (3 žingsnio 4 punktas).
+3. Įdiekite programą ir prisijunkite (3 žingsnio 5 punktas ir 4 žingsnis).
 
 ## Atnaujinimai
 
 Pati programa neatsinaujina – per kūrėjo režimą įdiegtoms programoms LG to neleidžia. Atnaujinti paprasta:
 
 1. Atsisiųskite naują `.ipk` failą iš [naujausios versijos puslapio](https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest).
-2. „webOS Dev Manager“ → **Apps** → **Install** → nurodykite failą.
+2. Įjunkite televizorių, paleiskite „webOS Dev Manager“ ir programų sąrašo viršuje dešinėje spauskite **Install** → nurodykite failą.
 
 Senos versijos šalinti nereikia: prisijungimas ir nustatymai išlieka.
 
-Kad apie naują versiją sužinotumėte iš karto, šio puslapio viršuje spauskite **Watch → Custom → Releases** (reikia nemokamos „GitHub“ paskyros) – gausite el. laišką.
+Kad apie naują versiją sužinotumėte iš karto, šio puslapio viršuje spauskite **Watch → Custom → Releases → Apply** (reikia nemokamos „GitHub“ paskyros) – gausite el. laišką.
 
 ## Naudojimas
 
@@ -203,6 +207,8 @@ Greičiausiai LG paskyra sukurta per „Google“ arba „Apple“ mygtuką ir n
 - Televizorius ir kompiuteris turi būti tame pačiame namų tinkle.
 - Televizoriaus „Developer Mode“ programėlėje turi būti įjungti **Dev Mode Status** ir **Key Server**.
 - **Passphrase** įrašykite tiksliai, skirdami didžiąsias ir mažąsias raides.
+- Rašo **Failed to fetch private key** – televizoriuje vėl įjunkite **Key Server** ir spauskite **Retry**.
+- Rašo **Failed to verify private key** – neteisingai įrašytas **Passphrase**.
 </details>
 
 <details>
