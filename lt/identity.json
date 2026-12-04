@@ -1,0 +1,13 @@
+{
+  "id": "lt.ytbereklamu.tv",
+  "title": "YT be reklamų",
+  "vendor": "Namai",
+  "version": "1.0.0",
+  "iconColor": "#0f0f10",
+  "remove": [
+    "dialAppName",
+    "supportQueryRouting",
+    "inAppSearchParams",
+    "inAppVoiceIntent"
+  ]
+}
