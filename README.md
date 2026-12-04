@@ -1,102 +1,247 @@
-# YouTube webOS Cobalt AdFree
+<p align="center">
+  <img src="lt/assets/largeIcon.png" width="104" height="104" alt="">
+</p>
 
-[![CI](https://github.com/RF1705/youtube-webos-cobalt-adfree/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RF1705/youtube-webos-cobalt-adfree/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/RF1705/youtube-webos-cobalt-adfree?label=latest%20release)](https://github.com/RF1705/youtube-webos-cobalt-adfree/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/RF1705/youtube-webos-cobalt-adfree/total?label=downloads)](https://github.com/RF1705/youtube-webos-cobalt-adfree/releases)
+<h1 align="center">YT be reklamų</h1>
 
-Unofficial Cobalt-based YouTube modification for LG webOS TVs with ad blocking and SponsorBlock support.
+<p align="center">
+  <strong>„YouTube“ LG televizoriui: jūsų paskyra, 4K ir HDR – tik be reklamų.</strong><br>
+  Diegiama šalia oficialios „YouTube“ programos ir jos neliečia.
+</p>
 
-The **v2.0.2 stable release** improves playback at increased speeds by removing fixed frame-rate hints from the native Starfish media pipeline, building on the playback speed switching, seeking and HD quality improvements in v2.0.1. See the [v2.0.2 release](https://github.com/RF1705/youtube-webos-cobalt-adfree/releases/tag/v2.0.2) for details. Version 2.0.0 introduced the starterless Cobalt 2.x architecture; see the [v2.0.0 release notes](docs/release-v2.0.0.md) for background.
+<p align="center">
+  <a href="https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest"><img alt="Naujausia versija" src="https://img.shields.io/github/v/release/liudasbo/youtube-tv-be-reklamu?label=versija&color=14b8a6"></a>
+  <img alt="Tinka LG webOS televizoriams" src="https://img.shields.io/badge/LG-webOS-a50034">
+  <img alt="Licencijos: GPL-3.0 ir BSD-3-Clause" src="https://img.shields.io/badge/licencijos-GPL--3.0%20%C2%B7%20BSD--3--Clause-64748b">
+</p>
 
-> This project is unofficial and is not affiliated with YouTube, Google, LG or webOS.
+<p align="center">
+  <a href="#diegimas"><strong>Diegimas</strong></a> ·
+  <a href="#kokiems-televizoriams-tinka">Kokiems televizoriams tinka</a> ·
+  <a href="#atnaujinimai">Atnaujinimai</a> ·
+  <a href="#dažni-klausimai">Dažni klausimai</a> ·
+  <a href="#in-english">English</a>
+</p>
 
-![YouTube webOS Cobalt AdFree settings](docs/images/settings.webp)
+---
 
-![YouTube playback with SponsorBlock segments and dislike counts](docs/images/playback.webp)
+## Kas tai
 
-## Features
+„YT be reklamų“ – atviro kodo „YouTube“ programa LG išmaniesiems televizoriams. Ji naudoja tą patį „Cobalt“ variklį kaip oficiali programa ir atidaro tikrąją „YouTube“ televizorių sąsają, todėl viskas atrodo ir veikia įprastai: jūsų paskyra, prenumeratos, istorija ir rekomendacijos lieka savo vietose. Pridėtas tik reklamų filtras ir keli patogumai.
 
-- YouTube for LG webOS TVs
-- Advertisement blocking
-- SponsorBlock support
-- Return YouTube Dislike support
-- Automatic account selection on startup
-- Smooth playback speed switching, including pause/resume and seeking
-- Optional playback quality preference (Auto, highest available, or a 2160p/1440p/1080p cap)
-- Optional Shorts visibility
-- Optional autostart integration
-- Native starterless Cobalt runtime without the legacy LG Cobalt starter binary
-- LG Magic Remote scroll wheel integration
-- Improved webOS launch/DIAL handling and bundled AAC decoder for livestreams
-- Installable `.ipk` package
+| | |
+|---|---|
+| **Be reklamų** | Reklamos pašalinamos iš vaizdo įrašų, o pradžios ekrane nelieka remiamų („Sponsored“) plytelių. |
+| **4K ir HDR** | Iki 2160p ir 60 kadrų per sekundę, HDR10 ir HLG – tas pats vaizdo srautas kaip oficialioje programoje. |
+| **Jūsų paskyra** | Prisijungiate savo „Google“ paskyra. Prisijungimas išlieka ir įdiegus naują versiją. |
+| **Oficiali programa lieka** | Abi programos veikia greta – patys renkatės, kurią atidaryti. |
+| **Be įsilaužimo** | Naudojamas oficialus LG „Developer Mode“. Televizoriaus programinė įranga nekeičiama. |
+| **Papildomai** | „SponsorBlock“ (praleidžia rėmėjų intarpus), „nepatinka“ skaičius, greičio keitimas pulteliu, „Shorts“ slėpimas, aukščiausios kokybės prisegimas. |
 
-The configuration screen can be opened with the **GREEN** button on the LG remote.
-While a video is playing, press **1** to decrease playback speed or **3** to increase it. Press **0** to toggle subtitles.
+> [!NOTE]
+> Tai neoficiali programa. Ji nesusijusi su „YouTube“, „Google“ ar LG ir nėra jų remiama. Plačiau – skyriuje [Atsakomybė](#atsakomybė).
 
-## Installation
+## Kas išbandyta
 
-Download the stable `.ipk` from the [GitHub releases page](https://github.com/RF1705/youtube-webos-cobalt-adfree/releases/latest) and install it using Homebrew Channel, webOS Device Manager, `ares-cli`, or the webOS app install service on rooted devices.
+Matuota 2026-12-04 su LG OLED G6 (2026 m., webOS 26), ne „iš akies“: kokybę rodo pačios „YouTube“ statistika ir programos variklio žurnalas.
 
-For **v2.0.2**, the package filename is `youtube.leanback.v4_2.0.2_arm.ipk`.
+| Kas tikrinta | Rezultatas |
+|---|---|
+| Diegimas šalia oficialios programos | Veikia, oficiali programa lieka nepaliesta |
+| Prisijungimas „Google“ paskyra | Veikia; išlieka uždarius programą ir įdiegus naują versiją |
+| 4K, 60 kadrų per sekundę, HDR10 | Veikia: AV1, 10 bitų, 3840×2160, nė vieno praleisto kadro iš 3088 |
+| HLG HDR | Veikia |
+| Reklamos prieš vaizdo įrašą | Nerodomos; tas pats įrašas oficialioje programoje prasidėjo reklama |
+| Remiamos plytelės pradžios ekrane | Nerodomos; oficialioje programoje – rodomos |
+| Vaizdas ir garsas, palyginti su oficialia programa | Tas pats srautas (AV1 2160p60 HDR ir „Opus“), tas pats nustatymų meniu |
 
-The package uses the original `youtube.leanback.v4` application id to preserve YouTube sign-in and phone pairing compatibility. Installing it replaces the official YouTube application.
+## Kokiems televizoriams tinka
 
-### Homebrew Channel repository
+Tik LG televizoriams su „webOS“.
 
-Add the following custom repository in Homebrew Channel:
+| Televizorius | Būklė |
+|---|---|
+| LG OLED G6 (2026 m., webOS 26) | **Išbandyta** šio projekto autorių |
+| LG 2020–2025 m. modeliai (webOS 5 – webOS 26), pvz., CX, C1, C2, C3, G4, G5, NANO | Turėtų veikti: tas pats variklis šiuose modeliuose veikia [originaliame projekte](https://github.com/RF1705/youtube-webos-cobalt-adfree/issues) |
+| LG 2018–2019 m. modeliai (webOS 4) | Gali veikti, bet patikrinta mažai |
+| LG 2017 m. ir senesni (webOS 3 ir senesnės) | Neveikia |
+| „Samsung“, „Sony“, „Philips“, „Android TV“, „Google TV“ | Netinka |
 
-```text
-https://raw.githubusercontent.com/RF1705/youtube-webos-cobalt-adfree/main/repo.json
-```
+Greitas patikrinimas: jei televizoriaus programų parduotuvėje („Apps“) randate programėlę **Developer Mode**, galite bandyti. Nepavykus programa pašalinama keliais paspaudimais ir televizoriui nepakenkia.
 
-The stable Homebrew Channel entry is automatically synchronized when a new stable release is published. Do not install this package alongside another Homebrew package using the same `youtube.leanback.v4` application id.
+Jei išbandėte kitame modelyje – [parašykite](https://github.com/liudasbo/youtube-tv-be-reklamu/issues), papildysime lentelę.
 
-## Autostart
+## Diegimas
 
-The package declares `supportGIP` in its `appinfo.json`, which lets webOS register it as an input source. To start YouTube automatically with the TV, register it from a shell with Luna access (for example over SSH on a rooted TV):
+Programuoti nereikia. Užtruksite apie 20 minučių.
 
-```sh
-# enable
-luna-send-pub -n 1 'luna://com.webos.service.eim/addDevice' '{"appId":"youtube.leanback.v4","pigImage":"","mvpdIcon":""}'
-# disable
-luna-send-pub -n 1 'luna://com.webos.service.eim/deleteDevice' '{"appId":"youtube.leanback.v4"}'
-```
+**Ko reikės:** LG televizoriaus, kompiuterio („Windows“ arba „Mac“) tame pačiame namų tinkle ir el. pašto adreso.
 
-If YouTube was registered before updating, run the disable command first, then the enable command again, and reboot the TV.
+### 1 žingsnis. Susikurkite LG paskyrą (kompiuteryje)
 
-## Building
+1. Atidarykite [webostv.developer.lge.com](https://webostv.developer.lge.com) ir viršuje dešinėje spauskite **Sign In**.
+2. Prisijungimo puslapio viršuje dešinėje pasirinkite savo šalį (pvz., **Europe → Lithuania**).
+3. Spauskite **Užsiregistruoti**, sutikite su sąlygomis, įrašykite savo el. paštą ir sugalvokite slaptažodį.
+4. Patvirtinkite paskyrą pagal LG atsiųstą el. laišką.
 
-Clone the repository:
+> [!IMPORTANT]
+> Registruokitės **el. paštu ir slaptažodžiu**, ne mygtukais „Google“ ar „Apple“ – televizoriuje reikės įvesti būtent el. paštą ir slaptažodį.
+> Jei LG paskyrą jau turite, bet ji sukurta per „Google“, susikurkite atskirą su kitu el. pašto adresu.
 
-```sh
-git clone https://github.com/RF1705/youtube-webos-cobalt-adfree.git
-cd youtube-webos-cobalt-adfree
-```
+### 2 žingsnis. Įjunkite kūrėjo režimą (televizoriuje)
 
-The current Cobalt runtime is built directly for webOS and packaged without an LG Cobalt starter binary. Build helpers and platform patches are contained in `cobalt-platform/` and `scripts/`.
+1. Atidarykite **Apps** (programų parduotuvę), suraskite **Developer Mode** ir įdiekite.
+2. Paleiskite ją, įveskite LG paskyros el. paštą bei slaptažodį ir spauskite **LOGIN**.
+3. Įjunkite **Dev Mode Status**. Televizorius paprašys persikrauti – spauskite **Restart**.
+4. Televizoriui įsijungus vėl atidarykite **Developer Mode** ir įjunkite **Key Server**.
+5. Palikite šį langą atidarytą. Jame parašyti **IP Address** ir **Passphrase** – jų prireiks kitame žingsnyje.
 
-Relevant build scripts include:
+### 3 žingsnis. Įdiekite programą (kompiuteryje)
 
-- `scripts/build-starterless-cobalt-docker.sh` — builds Cobalt for webOS
-- `scripts/package-starterless-cobalt.sh` — creates the application package
-- `scripts/build-sdl-webos-docker.sh` — builds the SDL webOS platform dependency
+1. Atsisiųskite programos failą: atidarykite [naujausią versiją](https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest) ir spauskite failą, kurio pavadinimas baigiasi **`.ipk`**.
+2. Atsisiųskite ir įdiekite nemokamą diegimo programą [**webOS Dev Manager**](https://github.com/webosbrew/dev-manager-desktop/releases/latest):
+   „Windows“ – failas, kuris baigiasi `x64_en-US.msi`, „Mac“ – `universal.dmg`.
+3. Paleiskite „webOS Dev Manager“. Atsidarys televizoriaus pridėjimo langas:
+   - **Connection Mode** – palikite **Use Developer Mode** ir spauskite **Next**.
+   - **Setup Developer Mode** – tai jau padarėte, spauskite **Skip**.
+   - **Setup Device** – laukelyje **Address** įrašykite televizoriaus rodomą **IP Address**, laukelyje **Authentication Info** – **Passphrase**. Kitų laukelių nekeiskite. Spauskite **Finish**.
+4. Kairėje pasirinkite **Apps**, viršuje dešinėje spauskite **Install** ir nurodykite atsisiųstą `.ipk` failą. Palaukite, kol diegimas baigsis.
 
-## Development
+> [!TIP]
+> **Passphrase** skiria didžiąsias ir mažąsias raides – rašykite tiksliai taip, kaip rodo televizorius.
 
-The web application sources are in `webapp/`.
+### 4 žingsnis. Paleiskite ir prisijunkite (televizoriuje)
 
-Run the webapp tests with:
+1. Programų sąraše atsiras **YT be reklamų** – paleiskite ją.
+2. Pasirinkite **Sign in** ir prisijunkite savo „Google“ paskyra: telefonu nuskenuokite ekrane rodomą QR kodą ir patvirtinkite.
 
-```sh
-cd webapp
-npm install
-npm test
-```
+> [!IMPORTANT]
+> Prisijungti būtina. Neprisijungus vaizdo įrašai nepasileidžia ir rodoma klaida „This video format is not supported“.
 
-## Compatibility
+Viskas. Oficiali „YouTube“ programa lieka tokia pati kaip buvusi.
 
-Compatibility depends on the webOS version, TV platform, firmware and Cobalt/Starboard runtime. Please use the issue tracker for current device reports and compatibility problems.
+## Kad programa neišnyktų
 
-## License
+LG kūrėjo režimas galioja ribotą laiką – apie 1000 valandų (maždaug šešias savaites). Laikui pasibaigus televizorius pašalina taip įdiegtas programas. Todėl kartą per mėnesį sesiją reikia pratęsti. Tai nemokama ir trunka kelias sekundes:
 
-This is a **multi-license project**. The webapp is GPL-3.0-only; project-owned native Starboard/webOS integration uses BSD-3-Clause; upstream Cobalt, SDL-webOS, GCC runtimes, and other dependencies keep their respective terms. See [license scope and third-party notices](LICENSES/README.md). Redistributed IPKs include the relevant license texts in `content/licenses/`.
+- **Televizoriuje:** atidarykite **Developer Mode** ir spauskite **Extend Session Time** (senesniuose televizoriuose – **EXTEND**).
+- **Arba kompiuteryje:** „webOS Dev Manager“ → **Info** → **Renew session**.
+
+Patarimas: telefone susikurkite kas mėnesį pasikartojantį priminimą.
+Turintys „Mac“ gali įjungti automatinį kasdienį pratęsimą – žr. [kūrėjų vadovą](lt/README.md#automatinis-sesijos-pratęsimas).
+
+Jei sesija vis dėlto baigėsi ir programa dingo, pakartokite 2 žingsnio 3–4 punktus ir visą 3 bei 4 žingsnius.
+
+## Atnaujinimai
+
+Pati programa neatsinaujina – per kūrėjo režimą įdiegtoms programoms LG to neleidžia. Atnaujinti paprasta:
+
+1. Atsisiųskite naują `.ipk` failą iš [naujausios versijos puslapio](https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest).
+2. „webOS Dev Manager“ → **Apps** → **Install** → nurodykite failą.
+
+Senos versijos šalinti nereikia: prisijungimas ir nustatymai išlieka.
+
+Kad apie naują versiją sužinotumėte iš karto, šio puslapio viršuje spauskite **Watch → Custom → Releases** (reikia nemokamos „GitHub“ paskyros) – gausite el. laišką.
+
+## Naudojimas
+
+- **Žalias pultelio mygtukas** atveria papildomą meniu: reklamų filtras, „SponsorBlock“, vaizdo kokybė, „Shorts“ slėpimas. Jei pultelis neturi spalvotų mygtukų, jie yra ekraniniame pultelyje.
+- **Vaizdo kokybė → Aukščiausia galima** – kiekvienas įrašas iš karto paleidžiamas aukščiausia siūloma kokybe. Pasirinkus „Automatinė“, kokybę parenka „YouTube“ ir 4K pasiekiama per pirmąsias kelias dešimtis sekundžių.
+- Žiūrint vaizdo įrašą mygtukai **1** ir **3** lėtina ir greitina atkūrimą, **0** įjungia arba išjungia subtitrus.
+
+Meniu rodomas televizoriaus kalba: lietuviškai, jei televizorius nustatytas lietuvių kalba.
+
+## Kuo skiriasi nuo oficialios programos
+
+| | Oficiali „YouTube“ | YT be reklamų |
+|---|---|---|
+| Sąsaja | „YouTube“ televizorių sąsaja | Ta pati |
+| Reklamos | Yra | Nėra |
+| 4K ir HDR | Yra | Yra, tas pats srautas |
+| Siuntimas iš telefono („Cast“) | Veikia | Atidaro oficialią programą |
+| Pultelio „YouTube“ mygtukas | Atidaro oficialią programą | Atidaro oficialią programą |
+| Paieška balsu | Veikia | Nepatikrinta |
+| Atnaujinimai | Automatiniai | Rankiniai, žr. [Atnaujinimai](#atnaujinimai) |
+| Galiojimas | Neribotas | Kol pratęsiamas kūrėjo režimas |
+| „SponsorBlock“, „nepatinka“ skaičius, greičio mygtukai | Nėra | Yra |
+
+Siuntimas iš telefono ir pultelio mygtukas palikti oficialiai programai tyčia, kad abi programos netrukdytų viena kitai.
+
+## Dažni klausimai
+
+<details>
+<summary><strong>Rodo „This video format is not supported“</strong></summary>
+
+Prisijunkite prie „Google“ paskyros – be jos vaizdo įrašai šioje programoje nepasileidžia. Jei esate prisijungę, uždarykite programą ir paleiskite iš naujo; kartais ši klaida būna laikina ir kyla iš „YouTube“ pusės.
+</details>
+
+<details>
+<summary><strong>LG svetainė rašo „This account is registered to another country“</strong></summary>
+
+Prisijungimo puslapio viršuje dešinėje pasirinkite šalį, kurioje kūrėte paskyrą, ir junkitės iš naujo.
+</details>
+
+<details>
+<summary><strong>„Developer Mode“ programėlė nepriima mano prisijungimo</strong></summary>
+
+Greičiausiai LG paskyra sukurta per „Google“ arba „Apple“ mygtuką ir neturi slaptažodžio. Susikurkite atskirą paskyrą el. paštu ir slaptažodžiu (1 žingsnis).
+</details>
+
+<details>
+<summary><strong>„webOS Dev Manager“ neprisijungia prie televizoriaus</strong></summary>
+
+- Televizorius ir kompiuteris turi būti tame pačiame namų tinkle.
+- Televizoriaus „Developer Mode“ programėlėje turi būti įjungti **Dev Mode Status** ir **Key Server**.
+- **Passphrase** įrašykite tiksliai, skirdami didžiąsias ir mažąsias raides.
+</details>
+
+<details>
+<summary><strong>Diegimas ilgai nesibaigia</strong></summary>
+
+Failas užima apie 15 MB, tad per „Wi-Fi“ diegimas gali užtrukti kelias minutes. Jei nesibaigia ilgiau nei 10 minučių, uždarykite „webOS Dev Manager“, patikrinkite, ar programa neatsirado televizoriuje, ir, jei ne, pakartokite diegimą.
+</details>
+
+<details>
+<summary><strong>Programa dingo iš televizoriaus</strong></summary>
+
+Baigėsi kūrėjo režimo sesija – žr. [Kad programa neišnyktų](#kad-programa-neišnyktų).
+</details>
+
+<details>
+<summary><strong>Kaip pašalinti programą?</strong></summary>
+
+Televizoriaus programų sąraše pažymėkite **YT be reklamų**, palaikykite nuspaudę pultelio **OK** mygtuką ir pasirinkite šalinimą. Jei nebenorite ir kūrėjo režimo, „Developer Mode“ programėlėje išjunkite **Dev Mode Status**.
+</details>
+
+<details>
+<summary><strong>Ar tai veiks visada?</strong></summary>
+
+Garantijos nėra: „YouTube“ gali bet kada pakeisti savo sistemą, ir filtrą teks atnaujinti. Vienintelis oficialus būdas žiūrėti be reklamų yra „YouTube Premium“.
+</details>
+
+## Kūrėjams
+
+Kaip programą surinkti iš pirminio kodo, kaip ji sudaryta ir kaip ją išbandyti televizoriuje, aprašyta [kūrėjų vadove](lt/README.md).
+
+Trumpai: variklis – „Cobalt“ 23.lts.6, surenkamas iš pirminio kodo; reklamų filtras – aplanke `webapp/`; viskas, kas būdinga šiam projektui (pavadinimas, piktogramos, surinkimo ir televizoriaus įrankiai), – aplanke `lt/`.
+
+## Padėkos
+
+- [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree) – originalus projektas: „Cobalt“ pritaikymas „webOS“ ir reklamų filtras. „YT be reklamų“ yra jo atšaka su savu pavadinimu, lietuvišku meniu ir diegimu šalia oficialios programos.
+- [Cobalt](https://github.com/youtube/cobalt) – „YouTube“ televizorių variklis.
+- [SponsorBlock](https://sponsor.ajay.app) ir [Return YouTube Dislike](https://returnyoutubedislike.com) – bendruomenių duomenys apie rėmėjų intarpus ir „nepatinka“ skaičių.
+- [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop) – diegimo programa.
+
+## Licencijos
+
+Projektas turi kelias licencijas. Reklamų filtras ir visa `webapp/` dalis – GPL-3.0-only; variklio pritaikymas „webOS“ ir šio projekto įrankiai aplanke `lt/` – BSD-3-Clause; „Cobalt“ ir kitos įtrauktos dalys – savo licencijos. Tikslus aprašas – [LICENSES/README.md](LICENSES/README.md). Į kiekvieną `.ipk` failą įdėti visi licencijų tekstai.
+
+## Atsakomybė
+
+Programa platinama „tokia, kokia yra“, be jokių garantijų. Ji nesusijusi su „YouTube“, „Google“ ar LG; jų pavadinimai ir prekių ženklai priklauso jų savininkams. Reklamų blokavimas gali prieštarauti „YouTube“ paslaugų teikimo sąlygoms – naudojate savo atsakomybe.
+
+## In English
+
+**YT be reklamų** (“YT without ads”) is an ad-free YouTube app for LG webOS TVs, with a Lithuanian guide and settings menu. It is a fork of [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree) that installs under its own app id through LG's Developer Mode, **next to** the official YouTube app instead of replacing it, and keeps the YouTube sign-in on a TV that is not rooted. 4K HDR was measured on an LG OLED G6 (webOS 26).
+
+To install: enable Developer Mode on the TV, then install the `.ipk` from the [latest release](https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest) with [webOS Dev Manager](https://github.com/webosbrew/dev-manager-desktop). Sign in to YouTube in the app; videos do not play for guests. For everything else, the upstream project's documentation applies.
