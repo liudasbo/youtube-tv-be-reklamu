@@ -4,6 +4,7 @@
 #include <cstdlib>
 #include <cstdio>
 #include <cstring>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -50,6 +51,45 @@ void ApplySystemLocale() {
   std::fprintf(stderr, "Using webOS UI locale %s\n", locale);
 }
 
+// Where this process writes its diagnostics.
+//
+// /tmp is the default: on a rooted TV anyone with a shell can read it there.
+// An app installed through LG's Developer Mode runs in a jail whose /tmp the
+// developer shell cannot open, and on a TV that is not rooted that shell is the
+// only way in. For such an install the log goes into the app's own storage
+// folder, which the developer shell can read.
+std::string ChooseLogPath(const char* argv0) {
+  const std::string fallback = "/tmp/cobalt-starterless.log";
+  const std::string developer_apps = "/media/developer/apps/";
+
+  std::string executable;
+  char link_target[1024];
+  const ssize_t length =
+      readlink("/proc/self/exe", link_target, sizeof(link_target) - 1);
+  if (length > 0) {
+    executable.assign(link_target, static_cast<size_t>(length));
+  } else if (argv0) {
+    executable = argv0;
+  }
+  const size_t slash = executable.rfind('/');
+  if (slash == std::string::npos ||
+      executable.compare(0, developer_apps.size(), developer_apps) != 0) {
+    return fallback;
+  }
+
+  const std::string candidate =
+      executable.substr(0, slash) + "/storage/cobalt.log";
+  const int fd = open(candidate.c_str(), O_WRONLY | O_CREAT | O_APPEND, 0644);
+  if (fd < 0) {
+    return fallback;
+  }
+  // The developer shell is another user in the same group; make the file
+  // readable for it whatever umask the jail starts the app with.
+  fchmod(fd, 0644);
+  close(fd);
+  return candidate;
+}
+
 }
 
 extern "C" SB_EXPORT_PLATFORM int main(int argc, char** argv) {
@@ -65,7 +105,10 @@ extern "C" SB_EXPORT_PLATFORM int main(int argc, char** argv) {
   // 8 MiB and continue appending.
   constexpr off_t kMaxLogBytes = 16 * 1024 * 1024;
   constexpr off_t kRetainedLogBytes = 8 * 1024 * 1024;
-  const char* log_path = "/tmp/cobalt-starterless.log";
+  // Never freed: a detached thread below reads the path until the process ends.
+  const std::string* const log_path_storage =
+      new std::string(ChooseLogPath(argc > 0 ? argv[0] : nullptr));
+  const char* log_path = log_path_storage->c_str();
 
   auto trim_log = [log_path, kMaxLogBytes, kRetainedLogBytes](off_t size) {
     if (size < kMaxLogBytes) return;
