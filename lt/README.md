@@ -18,6 +18,7 @@
 | `webapp/src/` | Reklamų filtras ir papildomos funkcijos (originalus projektas); lietuviškas meniu – `webapp/src/languages/lt.js` |
 | `cobalt-platform/` | „Cobalt“ variklio pritaikymas „webOS“ (originalus projektas) |
 | `output/` | Surinkimo rezultatai; į saugyklą nekeliami |
+| `docs/`, `.github/workflows/`, `repo.json`, `screenshots/` | Originalaus projekto užrašai, leidimų automatika ir „Homebrew Channel“ aprašas. Čia nenaudojami („GitHub Actions“ išjungta, leidimai kuriami rankomis), bet palikti nepakeisti, kad originalaus projekto pataisymus būtų paprasta perimti |
 
 ### Kas pakeista, palyginti su originaliu projektu
 

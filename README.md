@@ -99,14 +99,16 @@ Programuoti nereikia. Užtruksite apie 20 minučių.
 
 ### 3 žingsnis. Įdiekite programą (kompiuteryje)
 
-1. Atsisiųskite programos failą: atidarykite [naujausią versiją](https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest) ir spauskite failą, kurio pavadinimas baigiasi **`.ipk`**.
-2. Atsisiųskite ir įdiekite nemokamą diegimo programą [**webOS Dev Manager**](https://github.com/webosbrew/dev-manager-desktop/releases/latest):
-   „Windows“ – failas, kuris baigiasi `x64_en-US.msi`, „Mac“ – `universal.dmg`.
-3. Paleiskite „webOS Dev Manager“. Atsidarys televizoriaus pridėjimo langas:
+1. Atsisiųskite programos failą: atidarykite [naujausią versiją](https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest) ir skiltyje **Assets** spauskite failą, kurio pavadinimas baigiasi **`.ipk`**. Atidaryti jo nereikia – užtenka atsisiųsti.
+2. Atsisiųskite nemokamą diegimo programą [**webOS Dev Manager**](https://github.com/webosbrew/dev-manager-desktop/releases/latest): skiltyje **Assets** „Windows“ kompiuteriui tinka failas, kuris baigiasi `x64_en-US.msi`, „Mac“ – `universal.dmg`.
+3. Įdiekite ją. Tai atviro kodo programa be mokamo „Microsoft“ ar „Apple“ parašo, todėl kompiuteris vieną kartą perspės:
+   - **„Windows“:** atidarykite atsisiųstą failą. Pasirodžius mėlynam langui **Windows protected your PC**, spauskite **More info**, tada **Run anyway** (lietuviškoje „Windows“ – **Daugiau informacijos** ir **Vis tiek vykdyti**).
+   - **„Mac“:** atidarykite atsisiųstą failą, licencijos lange spauskite **Agree** ir nutempkite programą į **Applications**. Pirmą kartą paleidus „Mac“ parašys, kad programos patikrinti negali: spauskite **Done**, atidarykite **System Settings → Privacy & Security**, slinkite žemyn ir spauskite **Open Anyway**.
+4. Paleiskite „webOS Dev Manager“. Atsidarys televizoriaus pridėjimo langas:
    - **Connection Mode** – palikite **Use Developer Mode** ir spauskite **Next**.
    - **Setup Developer Mode** – tai jau padarėte, spauskite **Skip**.
    - **Setup Device** – laukelyje **Address** įrašykite televizoriaus rodomą **IP Address**, laukelyje **Authentication Info** – **Passphrase**. Kitų laukelių nekeiskite. Spauskite **Finish**.
-4. Kairėje pasirinkite **Apps**, viršuje dešinėje spauskite **Install** ir nurodykite atsisiųstą `.ipk` failą. Palaukite, kol diegimas baigsis.
+5. Kairėje pasirinkite **Apps**, viršuje dešinėje spauskite **Install** ir nurodykite atsisiųstą `.ipk` failą. Palaukite, kol diegimas baigsis.
 
 > [!TIP]
 > **Passphrase** skiria didžiąsias ir mažąsias raides – rašykite tiksliai taip, kaip rodo televizorius.
@@ -146,7 +148,8 @@ Kad apie naują versiją sužinotumėte iš karto, šio puslapio viršuje spausk
 
 ## Naudojimas
 
-- **Žalias pultelio mygtukas** atveria papildomą meniu: reklamų filtras, „SponsorBlock“, vaizdo kokybė, „Shorts“ slėpimas. Jei pultelis neturi spalvotų mygtukų, jie yra ekraniniame pultelyje.
+- **Žalias pultelio mygtukas** atveria papildomą meniu: reklamų filtras, „SponsorBlock“, vaizdo kokybė, „Shorts“ slėpimas.
+- **Jei pultelis neturi spalvotų ar skaičių mygtukų** (naujesni „Magic Remote“), spauskite pultelio mygtuką **More Actions** (trys taškai) – šie mygtukai atsiras ekrane (pagal LG naudotojo vadovą).
 - **Vaizdo kokybė → Aukščiausia galima** – kiekvienas įrašas iš karto paleidžiamas aukščiausia siūloma kokybe. Pasirinkus „Automatinė“, kokybę parenka „YouTube“ ir 4K pasiekiama per pirmąsias kelias dešimtis sekundžių.
 - Žiūrint vaizdo įrašą mygtukai **1** ir **3** lėtina ir greitina atkūrimą, **0** įjungia arba išjungia subtitrus.
 
@@ -221,6 +224,15 @@ Televizoriaus programų sąraše pažymėkite **YT be reklamų**, palaikykite nu
 </details>
 
 <details>
+<summary><strong>Ar saugu jungtis savo „Google“ paskyra?</strong></summary>
+
+- Slaptažodžio į programą nerašote: prisijungiate telefone, „Google“ puslapyje, nuskenavę QR kodą – taip pat, kaip oficialioje programoje.
+- Programos kodas viešas, o kiekvienos versijos failo kontrolinė suma (SHA-256) skelbiama prie tos versijos.
+- Programa jungiasi prie „YouTube“ kaip ir oficiali. Reklamų filtras papildomai kreipiasi tik į du serverius: „SponsorBlock“ (kad žinotų, kuriuos intarpus praleisti) ir „Return YouTube Dislike“ („nepatinka“ skaičiui). Jie gauna žiūrimo įrašo numerį (ID). Abi funkcijas galima išjungti žalio mygtuko meniu.
+- Vis dėlto programa neoficiali, o reklamų blokavimas gali prieštarauti „YouTube“ taisyklėms. Jei tai kelia nerimą, prisijunkite atskira „Google“ paskyra.
+</details>
+
+<details>
 <summary><strong>Ar tai veiks visada?</strong></summary>
 
 Garantijos nėra: „YouTube“ gali bet kada pakeisti savo sistemą, ir filtrą teks atnaujinti. Vienintelis oficialus būdas žiūrėti be reklamų yra „YouTube Premium“.
@@ -232,6 +244,8 @@ Kaip programą surinkti iš pirminio kodo, kaip ji sudaryta ir kaip ją išbandy
 
 Trumpai: variklis – „Cobalt“ 23.lts.6, surenkamas iš pirminio kodo; reklamų filtras – aplanke `webapp/`; viskas, kas būdinga šiam projektui (pavadinimas, piktogramos, surinkimo ir televizoriaus įrankiai), – aplanke `lt/`.
 
+Aplankai `docs/`, `.github/workflows/` ir failas `repo.json` paveldėti iš originalaus projekto ir aprašo jo paketą, kuris oficialią programą pakeičia. Šiame projekte jie nenaudojami.
+
 ## Padėkos
 
 - [RF1705/youtube-webos-cobalt-adfree](https://github.com/RF1705/youtube-webos-cobalt-adfree) – originalus projektas: „Cobalt“ pritaikymas „webOS“ ir reklamų filtras. „YT be reklamų“ yra jo atšaka su savu pavadinimu, lietuvišku meniu ir diegimu šalia oficialios programos.
@@ -241,7 +255,7 @@ Trumpai: variklis – „Cobalt“ 23.lts.6, surenkamas iš pirminio kodo; rekla
 
 ## Licencijos
 
-Projektas turi kelias licencijas. Reklamų filtras ir visa `webapp/` dalis – GPL-3.0-only; variklio pritaikymas „webOS“ ir šio projekto įrankiai aplanke `lt/` – BSD-3-Clause; „Cobalt“ ir kitos įtrauktos dalys – savo licencijos. Tikslus aprašas – [LICENSES/README.md](LICENSES/README.md). Į kiekvieną `.ipk` failą įdėti visi licencijų tekstai.
+Projektas turi kelias licencijas. Reklamų filtras ir visa `webapp/` dalis – GPL-3.0-only; variklio pritaikymas „webOS“ ir šio projekto įrankiai aplanke `lt/` – BSD-3-Clause; „Cobalt“ ir kitos įtrauktos dalys – savo licencijos. Santrauka – [LICENSE.md](LICENSE.md), tikslus aprašas – [LICENSES/README.md](LICENSES/README.md). Į kiekvieną `.ipk` failą įdėti visi licencijų tekstai.
 
 ## Atsakomybė
 
