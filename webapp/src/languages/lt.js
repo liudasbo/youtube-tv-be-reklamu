@@ -1,0 +1,43 @@
+export default {
+  ui: {
+    title: 'YT be reklamų',
+    adblock: 'Blokuoti reklamas',
+    startupPage: 'Pradinis puslapis',
+    startupPageHome: 'Pagrindinis',
+    startupPageSubscriptions: 'Prenumeratos',
+    startupPageShorts: 'Shorts',
+    startupPageLibrary: 'Biblioteka',
+    autoLogin: 'Automatiškai praleisti paskyros pasirinkimą',
+    sponsorblock: 'Įjungti SponsorBlock',
+    ryd: 'Rodyti „Nepatinka“ skaičių',
+    shorts: 'Blokuoti YouTube Shorts',
+    qualityPreference: 'Vaizdo kokybė',
+    qualityAuto: 'Automatinė',
+    qualityMax: 'Aukščiausia galima',
+    sponsor: 'Praleisti rėmėjų intarpus',
+    intro: 'Praleisti įžangą',
+    outro: 'Praleisti pabaigą',
+    interaction: 'Praleisti raginimus prenumeruoti',
+    selfpromo: 'Praleisti savireklamą',
+    musicOfftopic: 'Praleisti nemuzikines dalis',
+    preview: 'Praleisti anonsus ir santraukas',
+    filler: 'Praleisti nukrypimus nuo temos',
+    hook: 'Praleisti pasisveikinimus',
+    subtitleOn: 'Subtitrai: ĮJUNGTI',
+    subtitleOff: 'Subtitrai: IŠJUNGTI',
+    subtitleUnavailable: 'Subtitrų nėra',
+    openHint: 'Paspauskite [ŽALIĄ] mygtuką – papildomi nustatymai'
+  },
+  sponsorBlock: {
+    sponsor: 'rėmėjų intarpas',
+    intro: 'įžanga',
+    outro: 'pabaiga',
+    interaction: 'raginimas',
+    selfpromo: 'savireklama',
+    music_offtopic: 'nemuzikinė dalis',
+    preview: 'anonsas',
+    filler: 'nukrypimas',
+    hook: 'pasisveikinimas',
+    skipping: 'Praleidžiama:'
+  }
+};

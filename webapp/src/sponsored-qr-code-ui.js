@@ -8,6 +8,7 @@ const SPONSORED_QR_LABELS = {
   es: 'Bloquear ventanas emergentes de códigos QR patrocinados',
   fr: 'Bloquer les fenêtres QR sponsorisées',
   it: 'Blocca popup con codici QR sponsorizzati',
+  lt: 'Blokuoti remiamų QR kodų langus',
   nl: 'Gesponsorde QR-codepop-ups blokkeren',
   pl: 'Blokuj sponsorowane wyskakujące kody QR',
   pt: 'Bloquear pop-ups de códigos QR patrocinados'
