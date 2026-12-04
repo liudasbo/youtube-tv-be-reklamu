@@ -167,6 +167,12 @@ Meniu rodomas televizoriaus kalba: lietuviškai, jei televizorius nustatytas lie
 
 Siuntimas iš telefono ir pultelio mygtukas palikti oficialiai programai tyčia, kad abi programos netrukdytų viena kitai.
 
+## Žinomi trūkumai
+
+- **Ekrano užsklanda.** Originalaus projekto naudotojai praneša ([#161](https://github.com/RF1705/youtube-webos-cobalt-adfree/issues/161)), kad išjungus automatinį kito įrašo paleidimą televizoriaus ekrano užsklanda vaizdo įrašui pasibaigus neįsijungia. OLED televizoriuje nepalikite pasibaigusio įrašo ekrano ilgam arba laikykite automatinį paleidimą įjungtą.
+- **Paieška balsu** per pultelio mikrofoną nepatikrinta.
+- **Be paskyros** vaizdo įrašai nepasileidžia – reikia prisijungti.
+
 ## Dažni klausimai
 
 <details>
