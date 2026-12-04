@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/liudasbo/youtube-tv-be-reklamu/releases/latest"><strong>Atsisiųsti</strong></a> ·
   <a href="#diegimas"><strong>Diegimas</strong></a> ·
   <a href="#kokiems-televizoriams-tinka">Kokiems televizoriams tinka</a> ·
   <a href="#atnaujinimai">Atnaujinimai</a> ·
@@ -29,7 +30,7 @@
 
 „YT be reklamų“ – atviro kodo „YouTube“ programa LG išmaniesiems televizoriams. Ji naudoja tą patį „Cobalt“ variklį kaip oficiali programa ir atidaro tikrąją „YouTube“ televizorių sąsają, todėl viskas atrodo ir veikia įprastai: jūsų paskyra, prenumeratos, istorija ir rekomendacijos lieka savo vietose. Pridėtas tik reklamų filtras ir keli patogumai.
 
-| | |
+| Savybė | Ką tai reiškia |
 |---|---|
 | **Be reklamų** | Reklamos pašalinamos iš vaizdo įrašų, o pradžios ekrane nelieka remiamų („Sponsored“) plytelių. |
 | **4K ir HDR** | Iki 2160p ir 60 kadrų per sekundę, HDR10 ir HLG – tas pats vaizdo srautas kaip oficialioje programoje. |
